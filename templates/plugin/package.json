@@ -8,7 +8,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@polyant-ai/plugin-sdk": "git+https://github.com/polyant-ai/polyant-sdk.git#v1.12.0",
+    "@polyant-ai/plugin-sdk": "git+https://github.com/polyant-ai/polyant-sdk.git#v1.13.0",
     "zod": "^4.6.6"
   },
   "devDependencies": {
