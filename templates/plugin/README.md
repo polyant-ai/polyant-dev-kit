@@ -29,6 +29,12 @@ two steps come first: a Platform Admin grants the plugin to your organization, a
 an Organization Admin assigns it to the workspace. Each of those steps is silent
 when it is missing: the tool is simply absent.
 
+On Enterprise 1.4.0-ee you can skip the image instead: `polyant-cli marketplace
+serve` builds this directory into a release and serves it as your organization's
+own marketplace, from which an Organization Admin installs it. Bump `version` in
+`plugin.json` for every change you ship that way. The `local-plugin-marketplace`
+skill walks the whole loop.
+
 ## What the examples demonstrate
 
 `tools/lookup-reference.tool.ts` — a closed `status` set the prompt can branch on,
@@ -40,6 +46,7 @@ auditing the outcome without the payload.
 `ctx.event`. It takes identity from the trusted channel state, not from a model
 argument.
 
-See the `tool-design`, `plugin-authoring` and `agent-prompt-design` skills in
+See the `tool-design`, `plugin-authoring`, `local-plugin-marketplace` and
+`agent-prompt-design` skills in
 the `polyant-dev-kit` workspace you copied this template from — they are not
 copied along with this directory.

@@ -13,6 +13,10 @@ agents/*/knowledge/
 
 .DS_Store
 
+# Builds from `polyant-cli marketplace serve`: keep the directory between runs
+# (it remembers each version's digest) but never commit it.
+.polyant-marketplace/
+
 # git worktrees created for parallel work
 .worktrees/
 

@@ -16,6 +16,7 @@ before working** — they encode decisions that are not recoverable from the cod
 | author a skill an agent loads on demand, or assign one | `.claude/skills/agent-skills/SKILL.md` |
 | decide what a tool returns and what it decides | `.claude/skills/tool-design/SKILL.md` |
 | author a `*.tool.ts` or `*.hook.ts` | `.claude/skills/plugin-authoring/SKILL.md` |
+| install your own plugin in an organization from your own marketplace (Enterprise) | `.claude/skills/local-plugin-marketplace/SKILL.md` |
 | test an agent or triage a failing check | `.claude/skills/evaluating-agents/SKILL.md` |
 | change behaviour that is not prompt text | `.claude/skills/agent-configuration/SKILL.md` |
 | push a change to a live instance, or read one back | `.claude/skills/cli-workflows/SKILL.md` |
@@ -96,7 +97,10 @@ variable** on the machine running the instance. On **Enterprise** it also needs 
 grant of that plugin to your organization by a Platform Admin, and a marketplace
 plugin is installed instead by an Organization Admin from the web console. If you
 are on hosted Polyant rather than self-hosting, you control neither the image nor
-the grant, and will need to ask whoever runs the instance.
+the grant, and will need to ask whoever runs the instance — unless your
+organization may add its own marketplace: then `marketplace serve` publishes the
+plugin from your machine and an Organization Admin installs it
+(`local-plugin-marketplace`).
 
 ## Not available
 
