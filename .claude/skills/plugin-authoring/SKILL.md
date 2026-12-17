@@ -1,6 +1,6 @@
 ---
 name: plugin-authoring
-description: Use when creating or loading Polyant agent tools/plugins — authoring a *.tool.ts with defineTool, the serialized (JSON Schema) contract, wiring an external plugin via PLUGIN_DIRS, or (Enterprise) getting one onto an organization through the marketplace. Also covers authoring a *.hook.ts with defineHook (conversation lifecycle hooks + control returns halt/injectContext/replaceResponse/regenerate). Covers the module-resolution rules that decide where a plugin can live, and equipping tools from an external MCP server instead of writing one — its auth modes, allowList, and how it degrades when a server does not answer.
+description: Use when creating or loading Polyant agent tools/plugins — authoring a *.tool.ts with defineTool, the serialized (JSON Schema) contract, wiring an external plugin via PLUGIN_DIRS, or (Enterprise) getting one onto an organization through the official marketplace or your own. Also covers authoring a *.hook.ts with defineHook (conversation lifecycle hooks + control returns halt/injectContext/replaceResponse/regenerate). Covers the module-resolution rules that decide where a plugin can live, and equipping tools from an external MCP server instead of writing one — its auth modes, allowList, and how it degrades when a server does not answer.
 ---
 
 # Authoring & loading Polyant tools/plugins
@@ -199,7 +199,7 @@ actually runs; it's dead code, not a rejected tool. Put cross-field coalescing
 and validation in `execute` instead, where it can see both fields and return
 `{ error }` instead of throwing.
 
-## Two ways onto an instance
+## Ways onto an instance
 
 A plugin reaches a running instance in one of two forms, and they do not accept the
 same plugins. The first works on both editions; the marketplace is **Enterprise**.
@@ -219,8 +219,17 @@ npm dependency is bundled — and an Organization Admin installs a release from
 Organization settings → Plugins, without an image rebuild. A bundle runs in a worker
 thread, never in the engine's main thread. It **cannot declare a `system` block**:
 native addons, binaries, install scripts and image packages are refused when the
-release is published. Publication goes through the marketplace's own review; the
-`namespace` is permanent once published, and every release needs a new `version`.
+release is published. The `namespace` is permanent once published, and every
+release needs a new `version`. A marketplace is one of two kinds:
+
+- **the official one**, whose publication goes through its own review and which
+  signs the catalogue;
+- **your Organization's own**, which you serve yourself: `polyant-cli marketplace
+  serve` (CLI 0.11.0, engine 1.4.0-ee) bundles your plugin projects into an
+  unsigned catalogue that an Organization Admin adds under Integrations → Your
+  marketplaces and installs from like any other. It needs a Platform Admin to have
+  enabled own and unsigned marketplaces for the Organization; the whole loop is in
+  the `local-plugin-marketplace` skill.
 
 ### `plugin.json`
 
@@ -416,6 +425,6 @@ From your plugin directory:
 
 Then point your Polyant instance at the plugin with `PLUGIN_DIRS` and confirm the tool
 appears in the agent's Tools list. On Enterprise, also have it granted to your
-organization — or install a published release from the marketplace — and assign it
-to the workspace. A tool absent from that list is a load failure or, on Enterprise, a
+organization — or install a release from the official marketplace or your own (see
+`local-plugin-marketplace`) — and assign it to the workspace. A tool absent from that list is a load failure or, on Enterprise, a
 missing grant, installation or workspace assignment — all of them are silent.
